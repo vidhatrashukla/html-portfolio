@@ -1,285 +1,477 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vidhatra Shukla</title>
-    <meta name="description" content="Vidhatra Shukla — APM at FarMart. Building AI tools for India's agricultural supply chain.">
-    <meta property="og:title" content="Vidhatra Shukla">
-    <meta property="og:description" content="Building for India's agricultural supply chain.">
-    <meta property="og:image" content="assets/images/vidhatra.jpg">
-    <meta property="og:type" content="website">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='sans-serif'>V</text></svg>">
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vidhatra Shukla</title>
+  <meta name="description" content="Vidhatra Shukla, product manager working where product, operations and AI meet.">
+  <meta property="og:title" content="Vidhatra Shukla">
+  <meta property="og:description" content="Product manager working where product, operations and AI meet.">
+  <meta property="og:image" content="https://vidhatrashukla.github.io/html-portfolio/assets/images/avatar.jpg">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    // Apply the saved or system theme before paint to avoid a flash.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #0a0a0a;
+      --muted: #737373;
+      --soft: #f5f5f5;
+      --border: #e5e5e5;
+      --field: #3d7a4a;
+      --shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 4px 12px rgb(0 0 0 / 6%);
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --bg: #1c1c1c;
+      --fg: #fafafa;
+      --muted: #a3a3a3;
+      --soft: #2b2b2b;
+      --border: rgb(255 255 255 / 10%);
+      --field: #7fc48f;
+      --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 4px 12px rgb(0 0 0 / 30%);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-padding-block-end: 88px; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    :focus-visible { outline: 2px solid var(--field); outline-offset: 3px; border-radius: 6px; }
+
+    /* Field grid: a strip of flickering plots at the top of the page */
+    #field {
+      position: absolute; inset: 0 0 auto 0;
+      width: 100%; height: 110px;
+      -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+              mask-image: linear-gradient(to bottom, #000, transparent);
+      pointer-events: none;
+    }
+
+    .page {
+      position: relative; z-index: 1;
+      max-width: 672px;
+      margin: 0 auto;
+      padding: 96px 24px 140px;
+      display: flex; flex-direction: column; gap: 56px;
+    }
+    h2 { font-size: 20px; font-weight: 700; margin: 0 0 6px; letter-spacing: -0.01em; }
+    .lede { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+    p { margin: 0; }
+
+    /* Hero */
+    .hero { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+    .hero h1 {
+      font-size: clamp(30px, 6vw, 48px);
+      line-height: 1.05;
+      font-weight: 600;
+      letter-spacing: -0.045em;
+      margin: 0 0 12px;
+    }
+    .hero p { font-size: clamp(16px, 2.4vw, 20px); max-width: 30ch; color: var(--muted); text-wrap: balance; }
+    .avatar {
+      flex: none; margin: 0;
+      width: 128px; height: 128px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      box-shadow: 0 0 0 4px var(--soft), var(--shadow);
+      overflow: hidden;
+      background: var(--soft);
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .about p { color: var(--muted); line-height: 1.7; text-wrap: pretty; }
+    .about p + p { margin-top: 12px; }
+
+    /* Photos */
+    .photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 0; }
+    .photos figure { margin: 0; }
+    .photos:focus-visible { outline-offset: -2px; }
+    .photos img {
+      width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+      border-radius: 12px; border: 1px solid var(--border);
+      background: var(--soft);
+    }
+    .photos figcaption { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+    /* Path and course rows */
+    .rows { display: grid; gap: 20px; list-style: none; margin: 0; padding: 0; }
+    .row { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo {
+      flex: none;
+      width: 64px; height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff; /* logos are drawn for white */
+      color: #0a0a0a;
+      display: flex; align-items: center; justify-content: center;
+      padding: 6px 8px;
+      font-size: 13px; font-weight: 600;
+      overflow: hidden;
+    }
+    [data-theme="dark"] .logo { background: #e9e9e9; border-color: transparent; }
+    .logo img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+    .row-text { flex: 1; min-width: 0; }
+    .row-title, .row-sub { display: block; }
+    .row-title { font-weight: 600; line-height: 1.25; }
+    .row-sub { font-size: 14px; color: var(--muted); margin-top: 2px; }
+    .row-date { flex: none; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+    a.row .row-title { text-decoration: underline 1px; text-decoration-color: color-mix(in srgb, var(--field) 60%, transparent); text-underline-offset: 3px; }
+    a.row:hover .row-title { text-decoration-thickness: 2px; }
+
+    /* Projects */
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .card h3 { font-size: 16px; font-weight: 600; margin: 0; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .card-foot { margin-top: auto; display: grid; gap: 8px; padding-top: 4px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; margin: 0; padding: 0; }
+    .tags li { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: var(--soft); }
+    .links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center;
+      font-size: 12px; font-weight: 500; text-decoration: none;
+      padding: 4px 10px; border-radius: 6px;
+      background: var(--fg); color: var(--bg);
+    }
+
+    /* "Show all" toggle for long lists */
+    .more { margin-top: 14px; }
+    .more > summary {
+      list-style: none; cursor: pointer; width: fit-content;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 14px; font-weight: 500;
+      padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px;
+    }
+    .more > summary::-webkit-details-marker { display: none; }
+    .more > summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+    .more[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+    .more[open] > summary .closed, .more:not([open]) > summary .opened { display: none; }
+    .more > ul { margin-top: 14px; }
+
+    /* Books: spines on a shelf */
+    .shelf { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    .book { display: grid; grid-template-columns: 6px 1fr; gap: 14px; }
+    .book::before { content: ""; border-radius: 3px; background: var(--field); opacity: .7; }
+    .book h3 { font-size: 16px; font-weight: 600; margin: 0; }
+    .book .by { font-size: 14px; color: var(--muted); }
+    .book p { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+    .contact { text-align: center; padding-top: 24px; }
+    .contact h2 { font-size: clamp(28px, 5vw, 40px); letter-spacing: -0.04em; font-weight: 600; margin-bottom: 12px; }
+    .contact p { color: var(--muted); max-width: 46ch; margin: 0 auto; }
+    .contact a { color: var(--fg); font-weight: 500; }
+
+    /* Floating dock */
+    .dock {
+      position: fixed; left: 50%; bottom: 16px; z-index: 10;
+      transform: translateX(-50%);
+      display: flex; align-items: center; gap: 2px;
+      padding: 6px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--bg) 80%, transparent);
+      -webkit-backdrop-filter: blur(12px);
+              backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+    .dock a, .dock button {
+      width: 40px; height: 40px;
+      display: grid; place-items: center;
+      border: 0; border-radius: 12px; background: none; color: var(--fg);
+      cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+    .dock a:hover, .dock button:hover { background: var(--soft); transform: translateY(-3px) scale(1.12); }
+    .dock svg { width: 18px; height: 18px; }
+    .dock .sep { width: 1px; height: 24px; background: var(--border); margin: 0 4px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* One page-load sequence: blur in, top to bottom */
+    .reveal { animation: reveal .45s ease-out backwards; animation-delay: calc(var(--i, 0) * 40ms); }
+    @keyframes reveal { from { opacity: 0; transform: translateY(8px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { animation: none; }
+      .dock a, .dock button, .more > summary::after { transition: none; }
+    }
+
+    @media (max-width: 600px) {
+      .page { padding: 56px 16px 120px; gap: 48px; }
+      .hero { flex-direction: column-reverse; }
+      .avatar { width: 96px; height: 96px; }
+      .logo { width: 56px; height: 40px; }
+      .projects { grid-template-columns: 1fr; }
+      .row { flex-wrap: wrap; row-gap: 2px; }
+      .row-date { order: 3; width: 100%; padding-left: 68px; text-align: left; }
+      .photos { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px; }
+      .photos figure { flex: 0 0 78%; scroll-snap-align: center; }
+    }
+  </style>
 </head>
 <body>
-    <nav class="navbar">
-        <div class="nav-links">
-            <a href="#about">About</a>
-            <a href="#experience">Experience</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <main class="page" id="top"></main>
+  <nav class="dock" aria-label="Quick links"></nav>
+
+  <script>
+    /* ===================================================================
+       EDIT EVERYTHING HERE. The page below is built from this one object.
+       Empty lists hide their section.
+       =================================================================== */
+    const DATA = {
+      name: "Vidhatra Shukla",
+      photo: "./assets/images/avatar.jpg", // round photo; leave empty to hide
+      photoAlt: "Vidhatra smiling, with misty mountains behind",
+      tagline: "I work where product, operations and AI meet.",
+      about: [
+        "I'm a product manager who likes turning messy, recurring work into simple products people actually use, and helping teams put AI to work along the way.",
+        "I'm curious by default. I went from chemical engineering to renewables, logistics and product, and I keep learning in the open: courses, side projects and books. Outside work you'll find me outdoors, at a debate or on a stage."
+      ],
+      email: "shuklavidhatra@gmail.com",
+      github: "https://github.com/vidhatrashukla",
+      linkedin: "https://www.linkedin.com/in/vidhatra-shukla",
+      contact: "Happy to talk product, AI at work or a good book.",
+
+      photos: [
+        { src: "./assets/images/conversation.jpg", pos: "15% center", alt: "Vidhatra mid-sentence, gesturing, in an outdoor group", caption: "In conversation on a field visit" },
+        { src: "./assets/images/field-office.jpg", alt: "Vidhatra at a laptop in a small office with two colleagues looking on", caption: "Working through a product with the team on site" },
+        { src: "./assets/images/village.jpg", alt: "A group of about fifteen people standing on a dirt lane between village houses", caption: "With a village community during a field survey" },
+        { src: "./assets/images/convocation.jpg", pos: "35% center", alt: "Vidhatra in cap and gown holding a degree certificate beside a faculty member in red robes", caption: "Convocation, BITS Pilani" }
+      ],
+
+      path: [
+        { name: "FarMart", what: "Product manager", when: "2025 – now", logo: "./assets/images/logos/farmart.png" },
+        { name: "GoSwift", what: "Product intern, logistics for D2C brands", when: "2024", logo: "./assets/images/logos/goswift.svg" },
+        { name: "Suzlon", what: "ESG intern, renewables", when: "2023", logo: "./assets/images/logos/suzlon.png" },
+        { name: "BITS Pilani", what: "Chemical engineering, minor in finance", when: "2021 – 2025", logo: "./assets/images/logos/bits-crest.svg" }
+      ],
+
+      projects: [
+        {
+          title: "Live AI agent demos",
+          description: "Co-presented three live FarMart AI-agent demos at the DeVC showcase during Mumbai Tech Week, May 2026.",
+          tags: ["FarMart", "Public demo"],
+          links: [{ label: "FarMart's post", href: "https://www.linkedin.com/posts/farmart-app-os_farmart-activity-7467501259290251264-AQij" }]
+        },
+        {
+          title: "Release communication copilot",
+          description: "Turns ticket details and release metadata into a review-ready internal release message.",
+          tags: ["React", "TypeScript"],
+          links: [
+            { label: "Try it", href: "https://release-notes-summarizer.vercel.app" },
+            { label: "Code", href: "https://github.com/vidhatrashukla/release-notes-summarizer" }
+          ]
+        },
+        {
+          title: "Recruitment review copilot",
+          description: "A structured first pass over hundreds of applications. Recruiters keep the decision, not the model.",
+          tags: ["FarMart", "Internal"],
+          links: []
+        },
+        {
+          title: "Agentic data analyst",
+          description: "Lets teams from finance to operations query workforce data directly, with governance controls that scale.",
+          tags: ["AI agents", "Coursework"],
+          links: [{ label: "Course lab", href: "https://github.com/vidhatrashukla/sc-agent-governance" }]
+        },
+        {
+          title: "Janus OAuth",
+          description: "An agent-assisted tool that writes ready-to-use OAuth setup guides for any app on demand.",
+          tags: ["AI agents", "OAuth"],
+          links: []
+        },
+        {
+          title: "My first website",
+          description: "Where this all started: plain HTML pages written while learning web development.",
+          tags: ["HTML"],
+          links: [{ label: "Visit", href: "./old-portfolios/first-portfolio/index.html" }]
+        }
+      ],
+
+      courses: [
+        { name: "Automated Testing for LLMOps", by: "DeepLearning.AI", when: "Nov 2026" },
+        { name: "Evaluating AI Agents", by: "DeepLearning.AI", when: "Nov 2026" },
+        { name: "Agentic AI", by: "DeepLearning.AI", when: "May 2026", href: "https://learn.deeplearning.ai/certificates/3992ab49-16ca-4ea5-9dc4-3c523a667b26" },
+        { name: "Orchestrating Workflows for GenAI", by: "DeepLearning.AI", when: "", href: "https://learn.deeplearning.ai/courses/orchestrating-workflows-for-genai-applications" },
+        { name: "Introduction to Model Context Protocol", by: "Anthropic", when: "", href: "https://verify.skilljar.com/c/urigvegys472" },
+        { name: "Introduction to Agent Skills", by: "Anthropic", when: "", href: "https://verify.skilljar.com/c/2gvfymd46y36" },
+        { name: "Generative AI for Everyone", by: "DeepLearning.AI", when: "Feb 2026", href: "https://learn.deeplearning.ai/certificates/ab3b607b-bdfd-40c3-a40d-2bcbf5186416" },
+        { name: "Build with Andrew", by: "DeepLearning.AI", when: "Feb 2026", href: "https://learn.deeplearning.ai/certificates/afe0426d-9664-447a-a521-d46106114b89" },
+        { name: "AI Python for Beginners", by: "DeepLearning.AI", when: "", href: "https://learn.deeplearning.ai/certificates/f1d10d24-60fe-483f-9458-3c5ec7ff9267" },
+        { name: "Postman API Fundamentals Expert", by: "Postman", when: "Dec 2025" },
+        { name: "The Complete Full-Stack Web Development Bootcamp", by: "Udemy", when: "Nov 2025" },
+        { name: "Python for Everybody", by: "Coursera", when: "Jun 2025" },
+        { name: "The Missing Semester of Your CS Education", by: "MIT", when: "" }
+      ],
+
+      // Add books like: { title: "Inspired", author: "Marty Cagan", note: "One line on why it stuck." }
+      books: []
+    };
+
+    /* ================= Rendering (no need to edit below) ================= */
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    // Allow only web, mail and relative links; anything else becomes "#".
+    const safe = href => /^(https?:|mailto:|\.{0,2}\/|#)/i.test(href) ? href : "#";
+    const ext = href => /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : "";
+    const mono = s => s.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+    let i = 0;
+    const r = (cls = "") => `class="${cls} reveal" style="--i:${i++}"`;
+
+    const section = (id, title, lede, body) => `
+      <section id="${id}" aria-labelledby="${id}-h" ${r()}>
+        <h2 id="${id}-h">${title}</h2>
+        ${lede ? `<p class="lede">${lede}</p>` : ""}
+        ${body}
+      </section>`;
+
+    const mark = p => `<span class="logo" aria-hidden="true">${p.logo
+      ? `<img src="${esc(safe(p.logo))}" alt="">`
+      : esc(mono(p.name))}</span>`;
+    const row = (title, sub, when, href, logo) => {
+      const inner = `${logo || ""}
+        <span class="row-text"><span class="row-title">${esc(title)}</span><span class="row-sub">${esc(sub)}</span></span>
+        ${when ? `<span class="row-date">${esc(when)}</span>` : ""}`;
+      return href
+        ? `<li><a class="row" href="${esc(safe(href))}"${ext(href)}>${inner}</a></li>`
+        : `<li><div class="row">${inner}</div></li>`;
+    };
+
+    // Show the first few items; the rest sit behind a native "Show all" toggle.
+    const SHOW = 3;
+    const list = (items, cls, noun) => {
+      const head = `<ul class="${cls}">${items.slice(0, SHOW).join("")}</ul>`;
+      if (items.length <= SHOW) return head;
+      return head + `<details class="more"><summary><span class="closed">Show all ${items.length} ${noun}</span><span class="opened">Show fewer</span></summary><ul class="${cls}">${items.slice(SHOW).join("")}</ul></details>`;
+    };
+
+    const photos = DATA.photos.map(p => `
+      <figure><img src="${esc(safe(p.src))}" alt="${esc(p.alt || "")}" loading="lazy"${p.pos ? ` style="object-position:${esc(p.pos)}"` : ""}><figcaption>${esc(p.caption)}</figcaption></figure>`).join("");
+
+    const projects = DATA.projects.map(p => `
+      <article class="card">
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.description)}</p>
+        <div class="card-foot">
+        <ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+        ${p.links.length ? `<div class="links">${p.links.map(l => `<a class="btn" href="${esc(safe(l.href))}"${ext(l.href)} aria-label="${esc(l.label + ", " + p.title)}">${esc(l.label)}</a>`).join("")}</div>` : ""}
         </div>
-    </nav>
+      </article>`).join("");
 
-    <section id="hero" class="hero">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1>Vidhatra Shukla</h1>
-                <p class="tagline-sub">Building for India's agricultural supply chain.</p>
-                <a href="#contact" class="cta-button">Get in Touch</a>
-            </div>
-            <div class="hero-image">
-                <img src="assets/images/vidhatra.jpg" alt="Vidhatra Shukla">
-            </div>
+    const books = DATA.books.map(b => `
+      <li class="book"><div><h3>${esc(b.title)}</h3><span class="by">${esc(b.author)}</span>${b.note ? `<p>${esc(b.note)}</p>` : ""}</div></li>`);
+
+    document.title = DATA.name;
+    document.getElementById("top").innerHTML = `
+      <header class="hero">
+        <div>
+          <h1 ${r()}>Hi, I'm ${esc(DATA.name.split(" ")[0])}</h1>
+          <p ${r()}>${esc(DATA.tagline)}</p>
         </div>
-        <div class="scroll-indicator">
-            <span>Scroll</span>
-            <div class="arrow">↓</div>
-        </div>
-    </section>
+        ${DATA.photo ? `<figure ${r("avatar")}><img src="${esc(safe(DATA.photo))}" alt="${esc(DATA.photoAlt)}"></figure>` : ""}
+      </header>
+      ${section("about", "About", "", `<div class="about">${DATA.about.map(p => `<p>${esc(p)}</p>`).join("")}</div>`)}
+      ${DATA.photos.length ? section("photos", "Moments", "", `<div class="photos" tabindex="0" role="group" aria-label="Photos">${photos}</div>`) : ""}
+      ${section("path", "Path", "", `<ul class="rows">${DATA.path.map(p => row(p.name, p.what, p.when, "", mark(p))).join("")}</ul>`)}
+      ${section("projects", "Projects", "Things I've built or shipped, at work and on the side.", `<div class="projects">${projects}</div>`)}
+      ${DATA.courses.length ? section("courses", "Courses", "What I've been learning lately.", list(DATA.courses.map(c => row(c.name, c.when ? `${c.by}, ${c.when}` : c.by, "", c.href)), "rows", "courses")) : ""}
+      ${DATA.books.length ? section("books", "Books", "What I've been reading.", list(books, "shelf", "books")) : ""}
+      <section id="contact" ${r("contact")}>
+        <h2>Get in touch</h2>
+        <p>The quickest way to reach me is <a href="${esc(safe("mailto:" + DATA.email))}">email</a> or a message on <a href="${esc(safe(DATA.linkedin))}" target="_blank" rel="noopener">LinkedIn</a>. ${esc(DATA.contact)}</p>
+      </section>`;
 
-    <section id="about" class="section">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-cards-horizontal">
-                <div class="highlight-card">
-                    <div class="card-logo">
-                        <a href="https://www.bits-pilani.ac.in" target="_blank"><img src="assets/images/logos/bits-pilani.png" alt="BITS Pilani"></a>
-                    </div>
-                    <h3>BITS Pilani</h3>
-                    <span class="card-role">Engineering + Finance</span>
-                    <span class="year">2021 – 2025</span>
-                </div>
-                <div class="highlight-card">
-                    <div class="card-logo">
-                        <a href="https://www.suzlon.com" target="_blank"><img src="assets/images/logos/suzlon.png" alt="Suzlon"></a>
-                    </div>
-                    <h3>Suzlon</h3>
-                    <span class="card-role">ESG Intern · Renewables</span>
-                    <span class="year">2023</span>
-                </div>
-                <div class="highlight-card">
-                    <div class="card-logo">
-                        <a href="https://goswift.in" target="_blank"><img src="assets/images/logos/goswift.svg" alt="GoSwift"></a>
-                    </div>
-                    <h3>GoSwift</h3>
-                    <span class="card-role">Product Intern · Logistics</span>
-                    <span class="year">2024</span>
-                </div>
-                <div class="highlight-card">
-                    <div class="card-logo">
-                        <a href="https://farmart.co" target="_blank"><img src="assets/images/logos/farmart.png" alt="Farmart"></a>
-                    </div>
-                    <h3>Farmart</h3>
-                    <span class="card-role">APM · AgriTech</span>
-                    <span class="year">Present</span>
-                </div>
-            </div>
-        </div>
-    </section>
+    // Dock
+    const icon = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const ICONS = {
+      home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+      github: '<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
+      linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+      mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+      moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>'
+    };
+    const dockLink = (href, label, ic) => `<a href="${esc(safe(href))}" title="${esc(label)}"${ext(href)}>${icon(ICONS[ic])}<span class="sr-only">${esc(label)}</span></a>`;
+    document.querySelector(".dock").innerHTML = [
+      dockLink("#top", "Back to top", "home"),
+      '<span class="sep" aria-hidden="true"></span>',
+      dockLink(DATA.github, "GitHub", "github"),
+      dockLink(DATA.linkedin, "LinkedIn", "linkedin"),
+      dockLink("mailto:" + DATA.email, "Email", "mail"),
+      '<span class="sep" aria-hidden="true"></span>',
+      '<button type="button" id="theme"></button>'
+    ].join("");
+    const themeBtn = document.getElementById("theme");
+    const paintTheme = () => {
+      const dark = document.documentElement.dataset.theme === "dark";
+      themeBtn.innerHTML = icon(ICONS[dark ? "sun" : "moon"]) + `<span class="sr-only">Switch to ${dark ? "light" : "dark"} theme</span>`;
+      themeBtn.title = `Switch to ${dark ? "light" : "dark"} theme`;
+    };
+    themeBtn.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      paintTheme();
+    });
+    paintTheme();
 
-    <section id="experience" class="section bg-light">
-        <div class="container">
-            <h2 class="section-title">What I Bring</h2>
-            <p class="section-subtitle">With experiences across energy, logistics, and agri, I enjoy moving between the field and the roadmap.</p>
-            <div class="expertise-grid">
-                <div class="expertise-card">
-                    <div class="expertise-image">
-                        <img src="assets/images/stakeholder-management.png" alt="Stakeholder Management" loading="lazy">
-                    </div>
-                    <h3>Stakeholder Management</h3>
-                    <p>Balancing diverse stakeholder needs, communicating across teams, and aligning everyone toward common product goals.</p>
-                </div>
-                <div class="expertise-card">
-                    <div class="expertise-image expertise-image-crop-top">
-                        <img src="assets/images/user-empathy.jpg" alt="User Empathy" loading="lazy">
-                    </div>
-                    <h3>User Empathy</h3>
-                    <p>Understanding user needs through research and feedback to build products that genuinely resonate.</p>
-                </div>
-                <div class="expertise-card">
-                    <div class="expertise-image">
-                        <img src="assets/images/technical-foundation.jpg" alt="Technical Foundation" loading="lazy">
-                    </div>
-                    <h3>Technical Foundation</h3>
-                    <p>Enjoy assessing feasibility, collaborating cross-functionally, and making decisions that balance innovation with execution.</p>
-                </div>
-                <div class="expertise-card">
-                    <div class="expertise-image expertise-image-crop-top">
-                        <img src="assets/images/problem-solving.jpg" alt="Problem Solving" loading="lazy">
-                    </div>
-                    <h3>Problem Solving</h3>
-                    <p>Breaking complex problems into manageable components and building solutions that scale.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="projects" class="section bg-light">
-        <div class="container">
-            <h2 class="section-title">Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-image project-icon-container">
-                        <svg class="project-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                            <line x1="16" y1="13" x2="8" y2="13"></line>
-                            <line x1="16" y1="17" x2="8" y2="17"></line>
-                            <line x1="10" y1="9" x2="8" y2="9"></line>
-                        </svg>
-                    </div>
-                    <div class="project-content">
-                        <h3>Release Notes Summarizer</h3>
-                        <p>Cuts time-to-brief by auto-summarizing GitHub release notes with Claude — built to eliminate a recurring PM overhead.</p>
-                        <a href="https://vidhatrashukla.github.io/release-notes-summarizer/" target="_blank" class="project-link">View Project</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image project-icon-container">
-                        <svg class="project-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="18" y1="20" x2="18" y2="10"></line>
-                            <line x1="12" y1="20" x2="12" y2="4"></line>
-                            <line x1="6" y1="20" x2="6" y2="14"></line>
-                        </svg>
-                    </div>
-                    <div class="project-content">
-                        <h3>Agentic Data Analyst</h3>
-                        <p>Natural-language interface for non-technical teams to query operational data — with governance controls for auditability.</p>
-                        <a href="https://github.com/vidhatrashukla/sc-agent-governance" target="_blank" class="project-link">View Project</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image project-icon-container">
-                        <svg class="project-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="9" cy="7" r="4"></circle>
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                        </svg>
-                    </div>
-                    <div class="project-content">
-                        <h3>Recruitment Candidate Screener</h3>
-                        <p>Screens and ranks applicants using structured LLM evaluation — shortlists hundreds of resumes to a prioritized shortlist for Farmart's hiring pipeline.</p>
-                    </div>
-                </div>
-            </div>
-            
-            <h3 class="subsection-title">Certifications</h3>
-            <div class="cert-grid" id="cert-track">
-            </div>
-        </div>
-    </section>
-
-    <section id="contact" class="section">
-        <div class="container">
-            <h2 class="section-title">Let's Connect</h2>
-            <p class="contact-text"> Always happy to connect with like-minded folks to solve problems.</p>
-            <div class="contact-links">
-                <a href="https://www.linkedin.com/in/vidhatra-shukla/" target="_blank" class="contact-link" aria-label="LinkedIn">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
-                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                    </svg>
-                </a>
-                <a href="mailto:shuklavidhatra@gmail.com" class="contact-link" aria-label="Email">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
-                        <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
-                    </svg>
-                </a>
-                <a href="https://github.com/vidhatrashukla" target="_blank" class="contact-link" aria-label="GitHub">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
-                        <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
-                    </svg>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <p>Built with HTML & CSS, zero frameworks. © 2026 Vidhatra Shukla.</p>
-        <p><a href="old-portfolios/">old portfolios, for nostalgia</a></p>
-    </footer>
-
-    <script>
-        const certificates = [
-            {
-                name: "AI Python for Beginners",
-                issuer: "DeepLearning.AI",
-                url: "https://learn.deeplearning.ai/certificates/f1d10d24-60fe-483f-9458-3c5ec7ff9267"
-            },
-            {
-                name: "Build with Andrew",
-                issuer: "DeepLearning.AI",
-                url: "https://learn.deeplearning.ai/certificates/afe0426d-9664-447a-a521-d46106114b89"
-            },
-            {
-                name: "Generative AI for Everyone",
-                issuer: "DeepLearning.AI",
-                url: "https://learn.deeplearning.ai/courses/generative-ai-for-everyone"
-            },
-            {
-                name: "Orchestrating Workflows for GenAI",
-                issuer: "DeepLearning.AI",
-                url: "https://learn.deeplearning.ai/courses/orchestrating-workflows-for-genai-applications"
-            },
-            {
-                name: "Agentic AI",
-                issuer: "DeepLearning.AI",
-                url: "https://learn.deeplearning.ai/certificates/3992ab49-16ca-4ea5-9dc4-3c523a667b26"
-            },
-            {
-                name: "Introduction to Model Context Protocol",
-                issuer: "Anthropic Education",
-                url: "https://verify.skilljar.com/c/urigvegys472"
-            },
-            {
-                name: "Introduction to Agent Skills",
-                issuer: "Anthropic Education",
-                url: "https://verify.skilljar.com/c/2gvfymd46y36"
-            }
-        ];
-
-        document.addEventListener('DOMContentLoaded', function() {
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    document.querySelector(this.getAttribute('href')).scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                });
-            });
-
-            const certGrid = document.getElementById('cert-track');
-            if (certGrid) {
-                certificates.forEach(cert => {
-                    const certCard = document.createElement('a');
-                    certCard.className = 'cert-card';
-                    certCard.href = cert.url;
-                    certCard.target = '_blank';
-                    certCard.innerHTML = '<div class="cert-text"><h3>' + cert.name + '</h3><p>' + cert.issuer + '</p></div><span class="cert-icon"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span>';
-                    certGrid.appendChild(certCard);
-                });
-            }
-
-            // Scroll-spy: highlight active nav link as user scrolls
-            const sections = document.querySelectorAll('section[id]');
-            const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
-            const spyObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const id = entry.target.getAttribute('id');
-                        navLinks.forEach(link => {
-                            link.classList.toggle('active', link.getAttribute('href') === '#' + id);
-                        });
-                    }
-                });
-            }, { rootMargin: '-65px 0px -55% 0px', threshold: 0 });
-            sections.forEach(s => spyObserver.observe(s));
-        });
-    </script>
+    // Field grid: small plots that flicker like crops in a breeze.
+    (function () {
+      const c = document.getElementById("field");
+      const ctx = c.getContext("2d");
+      const SQ = 3, GAP = 3, STEP = SQ + GAP;
+      const still = matchMedia("(prefers-reduced-motion: reduce)");
+      let cols, rows, cells, dpr, timer = null;
+      function size() {
+        dpr = window.devicePixelRatio || 1;
+        c.width = c.clientWidth * dpr; c.height = c.clientHeight * dpr;
+        cols = Math.ceil(c.clientWidth / STEP); rows = Math.ceil(c.clientHeight / STEP);
+        cells = Float32Array.from({ length: cols * rows }, () => Math.random() * 0.35);
+      }
+      function draw() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--field").trim();
+        for (let x = 0; x < cols; x++) for (let y = 0; y < rows; y++) {
+          ctx.globalAlpha = cells[x * rows + y];
+          ctx.fillRect(x * STEP * dpr, y * STEP * dpr, SQ * dpr, SQ * dpr);
+        }
+      }
+      const until = performance.now() + 4000; // flicker briefly on load, then hold still
+      function tick() {
+        if (still.matches || performance.now() > until) { timer = null; return; }
+        for (let k = 0; k < cells.length; k++) if (Math.random() < 0.02) cells[k] = Math.random() * 0.35;
+        draw();
+        timer = setTimeout(() => requestAnimationFrame(tick), 80);
+      }
+      size(); draw();
+      addEventListener("resize", () => { size(); draw(); });
+      themeBtn.addEventListener("click", draw);
+      tick();
+    })();
+  </script>
 </body>
 </html>
